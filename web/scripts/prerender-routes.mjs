@@ -22,7 +22,7 @@ import { products } from "../src/data/services.js"
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const dist = join(root, "dist")
 
-const ORIGIN = "https://skylayer2026.github.io"
+const ORIGIN = "https://skylayer-mz.github.io"
 const SITE = "Skylayer"
 const HOME_TITLE = `${SITE} — Tecnologia acessível para o crescimento`
 // Mantém-se igual à descrição do index.html: é a descrição institucional.
