@@ -23,6 +23,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const dist = join(root, "dist")
 
 const ORIGIN = "https://skylayer-mz.github.io"
+const LEGACY_BASES = ["/skylayer-web", "/skylayer-web-v2"]
 const SITE = "Skylayer"
 const HOME_TITLE = `${SITE} — Tecnologia acessível para o crescimento`
 // Mantém-se igual à descrição do index.html: é a descrição institucional.
@@ -129,6 +130,29 @@ function renderShell(shell, route) {
   return html
 }
 
+function renderLegacyRedirect(route) {
+  const destination = route.path === "/" ? `${ORIGIN}/` : `${ORIGIN}${route.path}`
+  const safeDestination = esc(destination)
+  return `<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="${safeDestination}" />
+    <meta http-equiv="refresh" content="0;url=${safeDestination}" />
+    <title>A Skylayer mudou de endereço</title>
+    <script>
+      window.location.replace(${JSON.stringify(destination)} + window.location.search + window.location.hash)
+    </script>
+  </head>
+  <body>
+    <p>A Skylayer mudou de endereço. <a href="${safeDestination}">Aceder ao novo site</a>.</p>
+  </body>
+</html>
+`
+}
+
 const shell = await readFile(join(dist, "index.html"), "utf8")
 
 // A home é o próprio dist/index.html.
@@ -140,6 +164,26 @@ for (const route of routes) {
   await mkdir(dirname(file), { recursive: true })
   await writeFile(file, html, "utf8")
   written += 1
+}
+
+let legacyRedirects = 0
+for (const legacyBase of LEGACY_BASES) {
+  for (const route of routes) {
+    const redirect = renderLegacyRedirect(route)
+    const routePath = route.path === "/" ? "" : route.path.replace(/^\//, "")
+    const targets = routePath
+      ? [
+          join(dist, legacyBase.slice(1), `${routePath}.html`),
+          join(dist, legacyBase.slice(1), routePath, "index.html"),
+        ]
+      : [join(dist, legacyBase.slice(1), "index.html")]
+
+    for (const file of targets) {
+      await mkdir(dirname(file), { recursive: true })
+      await writeFile(file, redirect, "utf8")
+      legacyRedirects += 1
+    }
+  }
 }
 
 // Sitemap gerado da mesma lista de rotas.
@@ -158,6 +202,6 @@ const sitemap = [
 await writeFile(join(dist, "sitemap.xml"), sitemap, "utf8")
 
 console.log(
-  `prerender: ${written} shells de rota geradas + sitemap com ${routes.length} URLs ` +
+  `prerender: ${written} shells de rota + ${legacyRedirects} aliases antigos + sitemap com ${routes.length} URLs ` +
     `(1 home, ${STATIC_ROUTES.length} estáticas, ${products.length} produtos, ${posts.length} posts)`
 )
