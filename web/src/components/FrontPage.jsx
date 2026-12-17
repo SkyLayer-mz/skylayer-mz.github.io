@@ -287,8 +287,7 @@ export default function FrontPage({ front }) {
               Construa, conecte ou evolua com a Skylayer.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ivory/70">
-              Começamos com um diagnóstico gratuito e dizemos-lhe exatamente o que é necessário —
-              mesmo que não seja com a Skylayer.
+              Começamos por perceber o que precisa e indicar a solução mais adequada.
             </p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
               <Link

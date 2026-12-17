@@ -37,7 +37,7 @@ export default function ServiceLanding() {
             </a>
             <Link to="/diagnostico" className="btn-secondary">
               <SearchCheck className="h-4 w-4 text-dev-600" />
-              Começar com diagnóstico gratuito
+              Começar com diagnóstico técnico inicial
             </Link>
           </div>
         </div>
@@ -118,8 +118,7 @@ export default function ServiceLanding() {
               Fale connosco sobre {product.title.toLowerCase()}
             </h2>
             <p className="mt-4 text-muted">
-              Preencha o formulário e a mensagem chega-nos pelo WhatsApp. Respondemos em menos de 2
-              horas em horário útil.
+              Descreva o que precisa por WhatsApp ou e-mail para avaliarmos o âmbito do projecto.
             </p>
             <div className="mt-6">
               <Link
@@ -127,7 +126,7 @@ export default function ServiceLanding() {
                 className="inline-flex items-center gap-2 font-semibold text-dev-600 hover:underline"
               >
                 <SearchCheck className="h-4 w-4" />
-                Ou comece pelo diagnóstico gratuito
+                Ou peça um diagnóstico técnico inicial
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

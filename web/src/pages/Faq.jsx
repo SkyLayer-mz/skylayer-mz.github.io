@@ -34,8 +34,7 @@ export default function FaqPage() {
               Ainda tem dúvidas?
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-muted">
-              Respondemos em menos de 2 horas em horário útil — ou comece com um diagnóstico
-              gratuito.
+              Fale connosco sobre o seu projecto ou peça um diagnóstico técnico inicial.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link to="/contacto" className="btn-primary">
@@ -44,7 +43,7 @@ export default function FaqPage() {
               </Link>
               <Link to="/diagnostico" className="btn-secondary">
                 <SearchCheck className="h-4 w-4 text-dev-600" />
-                Diagnóstico gratuito
+                Diagnóstico técnico inicial
               </Link>
             </div>
           </div>

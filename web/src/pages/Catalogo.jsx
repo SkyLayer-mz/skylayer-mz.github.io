@@ -160,7 +160,7 @@ function LayerSection({ layer, open, onToggle, filter }) {
 }
 
 export default function Catalogo() {
-  usePageTitle("Serviços")
+  usePageTitle("Catálogo")
 
   const [open, setOpen] = useState({})
   const [activeNeed, setActiveNeed] = useState(null)
@@ -204,9 +204,9 @@ export default function Catalogo() {
       {/* 1. HERO */}
       <section className="border-b border-line-soft bg-white bg-grid">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-          <p className="eyebrow">Serviços</p>
+          <p className="eyebrow">Catálogo</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-            Tecnologia para construir, conectar e manter.
+            Catálogo de serviços da SkyLayer
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted">
             Software, dispositivos e infraestrutura para transformar necessidades reais em sistemas
@@ -402,8 +402,7 @@ export default function Catalogo() {
             Não sabe qual solução escolher?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-dev-100">
-            Começamos com um diagnóstico gratuito e dizemos-lhe exatamente o que precisa — mesmo que
-            não seja com a Skylayer.
+            Começamos por perceber o que precisa e indicar a solução mais adequada.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
@@ -417,7 +416,7 @@ export default function Catalogo() {
               to="/diagnostico"
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/40 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
-              Diagnóstico gratuito
+              Diagnóstico técnico inicial
             </Link>
           </div>
           <p className="mt-6 text-sm text-dev-200">

@@ -32,6 +32,7 @@ export default function App() {
           <Route path="/dev" element={<Dev />} />
           <Route path="/iot" element={<IoT />} />
           <Route path="/infrastructure" element={<Infrastructure />} />
+          <Route path="/infra" element={<Navigate to="/infrastructure" replace />} />
           <Route path="/sn-ia" element={<SnAia />} />
           <Route path="/sobre" element={<About />} />
           <Route path="/blog" element={<Blog />} />

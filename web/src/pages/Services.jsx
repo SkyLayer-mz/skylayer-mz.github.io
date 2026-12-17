@@ -26,7 +26,7 @@ function AreaHeader({ code, color, title, text }) {
 }
 
 export default function Services() {
-  usePageTitle("Produtos")
+  usePageTitle("Serviços")
 
   return (
     <>
@@ -34,7 +34,7 @@ export default function Services() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <p className="eyebrow">Soluções</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-            O catálogo completo da Skylayer
+            Serviços e soluções da SkyLayer
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted">
             Cada solução responde a um problema concreto — com processo transparente e
@@ -126,8 +126,7 @@ export default function Services() {
             Não sabe qual solução escolher?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-dev-100">
-            Começamos com um diagnóstico gratuito e dizemos-lhe exatamente o que precisa — mesmo que
-            não seja com a Skylayer.
+            Começamos por perceber o que precisa e indicar a solução mais adequada.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
@@ -141,7 +140,7 @@ export default function Services() {
               to="/diagnostico"
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/40 px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
-              Diagnóstico gratuito
+              Diagnóstico técnico inicial
             </Link>
           </div>
           <p className="mt-6 text-sm text-dev-200">
