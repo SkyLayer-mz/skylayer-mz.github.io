@@ -51,7 +51,7 @@ export const products = [
     ],
     steps: [
       ["Entendemos", "Diagnóstico da necessidade, público e objetivo."],
-      ["Propomos", "Escopo, prazo e valor por escrito em até 48 horas."],
+      ["Propomos", "Apresentamos por escrito o âmbito, o prazo e o valor da proposta."],
       ["Construímos", "Design, desenvolvimento e testes por etapas."],
       ["Entregamos", "Publicação, documentação e orientação de uso."],
     ],
@@ -468,7 +468,7 @@ export const faq = [
   },
   {
     q: "Como peço um orçamento?",
-    a: "Pelo formulário, WhatsApp ou e-mail. Começamos com um diagnóstico gratuito e só depois enviamos a proposta.",
+    a: "Por WhatsApp ou e-mail. Primeiro percebemos o que precisa e depois apresentamos a proposta.",
   },
 ]
 

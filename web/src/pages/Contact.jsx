@@ -1,4 +1,4 @@
-import { MessageCircle, Mail, MapPin, Clock, Phone } from "lucide-react"
+import { MessageCircle, Mail, MapPin, Phone } from "lucide-react"
 import { usePageTitle } from "../hooks.js"
 import { site, whatsappLink, phoneLink } from "../config.js"
 import ContactForm from "../components/ContactForm.jsx"
@@ -15,8 +15,7 @@ export default function Contact() {
             Vamos conversar sobre o seu projeto?
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted">
-            Respondemos em menos de 2 horas em horário útil. Começamos sempre por entender a sua
-            necessidade.
+            Diga-nos o que quer implementar ou melhorar. A partir daí, alinhamos o âmbito e os próximos passos.
           </p>
         </div>
       </section>
@@ -75,22 +74,12 @@ export default function Contact() {
                 <p className="text-sm text-muted">{site.location}</p>
               </div>
             </div>
-            <div className="card flex items-center gap-4 p-5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-surface text-muted">
-                <Clock className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="font-bold text-ink">Horário de resposta</p>
-                <p className="text-sm text-muted">Segunda a sábado, em horário útil</p>
-              </div>
-            </div>
           </div>
 
           <div className="card p-7 lg:col-span-3">
             <h2 className="text-xl font-bold text-ink">Solicitar orçamento</h2>
             <p className="mt-2 text-sm text-muted">
-              Conte-nos o que precisa e responderemos com os próximos passos — começando pelo
-              diagnóstico.
+              Escolha WhatsApp ou e-mail. Se já tiver um site ou sistema, pode enviar o respectivo link na conversa.
             </p>
             <div className="mt-6">
               <ContactForm />

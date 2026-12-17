@@ -165,38 +165,31 @@ export default function Home() {
               SKYLAYER / SYSTEMS
             </p>
             <h1 className="mt-6 text-5xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl">
-              Tecnologia para
-              <br />
-              <span className="text-grad">construir, conectar</span>
-              <br />e evoluir.
+              Software, automação e <span className="text-grad">infraestrutura</span> para empresas.
             </h1>
             <p className="mt-7 max-w-md text-base leading-relaxed text-white/55 sm:text-lg">
-              Desenvolvemos software, ligamos o mundo físico à internet e construímos a
-              infraestrutura que mantém tudo a funcionar. Um só parceiro, do início ao fim.
+              Em Moçambique, ajudamos empresas a organizar vendas e stock, acompanhar equipamentos à distância e manter redes e sistemas a funcionar.
             </p>
             <p className="mt-6 font-mono text-sm uppercase tracking-[0.3em] text-white/70">
               DEV · IoT · INFRASTRUCTURE
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
-                to="/servicos"
+                to="/contacto"
                 className="btn-glow inline-flex items-center justify-center gap-2 rounded-lg px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-white"
               >
-                Explorar soluções
+                Pedir orçamento
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <a
-                href={whatsappLink()}
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                to="/catalogo"
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:border-white/50"
               >
-                <MessageCircle className="h-4 w-4" />
-                Falar connosco
-              </a>
+                Ver catálogo
+              </Link>
             </div>
             <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.25em] text-white/55">
-              Diagnóstico gratuito · Proposta sem compromisso
+              Proposta sem compromisso
             </p>
           </Reveal>
           <Reveal delay={140}>
@@ -371,7 +364,7 @@ export default function Home() {
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/55">
               Conte-nos o que pretende construir, melhorar ou automatizar. Começamos sempre com um
-              diagnóstico gratuito e uma proposta sem compromisso.
+              diagnóstico técnico inicial e uma proposta sem compromisso.
             </p>
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
               <Link

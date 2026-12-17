@@ -1,9 +1,7 @@
-import { useState } from "react"
 import {
   ArrowRight,
   FileText,
   Lightbulb,
-  Send,
   Gauge,
   ShieldCheck,
   HardDrive,
@@ -11,7 +9,7 @@ import {
   Search,
 } from "lucide-react"
 import { usePageTitle } from "../hooks.js"
-import { whatsappLink } from "../config.js"
+import ContactForm from "../components/ContactForm.jsx"
 
 /* O que analisamos — auditoria técnica inicial */
 const checks = [
@@ -25,7 +23,7 @@ const checks = [
 
 const steps = [
   "Envia o pedido com o que tem hoje (site, sistema, rede ou infraestrutura)",
-  "Analisamos tecnicamente o estado atual (3–5 dias úteis)",
+  "Combinamos o âmbito e o prazo antes de iniciar a análise",
   "Recebe o relatório por WhatsApp ou e-mail",
   "Só continua se quiser — a decisão é sua",
 ]
@@ -33,36 +31,11 @@ const steps = [
 export default function Diagnostico() {
   usePageTitle("Diagnóstico técnico")
 
-  const [form, setForm] = useState({
-    nome: "",
-    empresa: "",
-    contacto: "",
-    site: "",
-    objetivo: "",
-  })
-
-  const update = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
-
-  const submit = (e) => {
-    e.preventDefault()
-    const text = [
-      "Olá Skylayer! Quero pedir o diagnóstico técnico inicial.",
-      `Nome: ${form.nome}`,
-      `Empresa: ${form.empresa || "-"}`,
-      `Contacto: ${form.contacto}`,
-      form.site && `Site/sistema/infraestrutura atual: ${form.site}`,
-      form.objetivo && `Objetivo: ${form.objetivo}`,
-    ]
-      .filter(Boolean)
-      .join("\n")
-    window.open(whatsappLink(text), "_blank", "noopener")
-  }
-
   return (
     <>
       <section className="border-b border-line-soft bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-          <p className="eyebrow">Gratuito · Sem compromisso</p>
+          <p className="eyebrow">Avaliação inicial</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
             Diagnóstico técnico inicial
           </h1>
@@ -103,7 +76,7 @@ export default function Diagnostico() {
               <div className="flex items-center gap-3">
                 <FileText className="h-5 w-5 text-dev-600" />
                 <p className="font-semibold text-ink">
-                  Preço: <span className="text-emerald-600">Gratuito</span>
+                  Condições confirmadas antes de iniciar
                 </p>
               </div>
               <div className="flex items-center gap-3">
@@ -126,77 +99,9 @@ export default function Diagnostico() {
           <div className="card h-fit p-7">
             <h2 className="text-xl font-bold text-ink">Pedir o meu diagnóstico</h2>
             <p className="mt-2 text-sm text-muted">
-              Preencha e a mensagem chega-nos pelo WhatsApp. O relatório é enviado em 3 a 5 dias
-              úteis.
+              Conte-nos o que pretende avaliar. Confirmamos consigo o âmbito, as condições e o prazo.
             </p>
-            <form onSubmit={submit} className="mt-6 space-y-4">
-              <label className="block">
-                <span className="mb-1 block text-sm font-medium text-ink">Nome *</span>
-                <input
-                  required
-                  name="nome"
-                  value={form.nome}
-                  onChange={update}
-                  placeholder="O seu nome"
-                  className="w-full rounded-lg border border-line px-3 py-2.5 text-sm placeholder:text-muted focus:border-dev-400 focus:outline-none focus:ring-2 focus:ring-dev-600/15"
-                />
-              </label>
-              <label className="block">
-                <span className="mb-1 block text-sm font-medium text-ink">Empresa</span>
-                <input
-                  name="empresa"
-                  value={form.empresa}
-                  onChange={update}
-                  placeholder="Nome da empresa"
-                  className="w-full rounded-lg border border-line px-3 py-2.5 text-sm placeholder:text-muted focus:border-dev-400 focus:outline-none focus:ring-2 focus:ring-dev-600/15"
-                />
-              </label>
-              <label className="block">
-                <span className="mb-1 block text-sm font-medium text-ink">
-                  WhatsApp ou e-mail *
-                </span>
-                <input
-                  required
-                  name="contacto"
-                  value={form.contacto}
-                  onChange={update}
-                  placeholder="+258 ..."
-                  className="w-full rounded-lg border border-line px-3 py-2.5 text-sm placeholder:text-muted focus:border-dev-400 focus:outline-none focus:ring-2 focus:ring-dev-600/15"
-                />
-              </label>
-              <label className="block">
-                <span className="mb-1 block text-sm font-medium text-ink">
-                  Site, sistema ou infraestrutura atual
-                </span>
-                <input
-                  name="site"
-                  value={form.site}
-                  onChange={update}
-                  placeholder="https://... ou descreva o que tem"
-                  className="w-full rounded-lg border border-line px-3 py-2.5 text-sm placeholder:text-muted focus:border-dev-400 focus:outline-none focus:ring-2 focus:ring-dev-600/15"
-                />
-              </label>
-              <label className="block">
-                <span className="mb-1 block text-sm font-medium text-ink">
-                  O que gostaria de resolver ou melhorar?
-                </span>
-                <textarea
-                  name="objetivo"
-                  value={form.objetivo}
-                  onChange={update}
-                  rows={3}
-                  placeholder="Ex: site lento, sem backups, rede instável, sistema desorganizado..."
-                  className="w-full rounded-lg border border-line px-3 py-2.5 text-sm placeholder:text-muted focus:border-dev-400 focus:outline-none focus:ring-2 focus:ring-dev-600/15"
-                />
-              </label>
-              <button type="submit" className="btn-primary w-full">
-                <Send className="h-4 w-4" />
-                Pedir diagnóstico gratuito
-              </button>
-              <p className="text-center text-xs text-muted">
-                Ao enviar, o WhatsApp abre com o pedido pronto. Sem spam, sem compromisso.
-              </p>
-            </form>
+            <div className="mt-6"><ContactForm diagnosis /></div>
           </div>
         </div>
       </section>

@@ -28,29 +28,29 @@ const SITE = "Skylayer"
 const HOME_TITLE = `${SITE} — Tecnologia acessível para o crescimento`
 // Mantém-se igual à descrição do index.html: é a descrição institucional.
 const HOME_DESC =
-  "Software para operar, vender e crescer — websites, sistemas empresariais, aplicações, automação e integrações. Tecnologia acessível em Moçambique."
+  "SkyLayer desenvolve websites, sistemas de gestão, automação IoT e infraestrutura de TI para empresas em Moçambique."
 
-/* Rotas estáticas: [caminho, título usado pela própria página (usePageTitle)] */
+/* Rotas estáticas: [caminho, título, descrição para pesquisa e partilha] */
 const STATIC_ROUTES = [
-  ["/servicos", "Produtos"],
-  ["/catalogo", "Serviços"],
-  ["/dev", "DEV"],
-  ["/iot", "IoT"],
-  ["/infrastructure", "INFRASTRUCTURE"],
-  ["/sn-ia", "Sn IA"],
-  ["/sobre", "Sobre"],
-  ["/blog", "Blog"],
-  ["/faq", "FAQ"],
-  ["/contacto", "Contacto"],
-  ["/diagnostico", "Diagnóstico técnico"],
+  ["/servicos", "Serviços", "Conheça as soluções da SkyLayer para presença digital, gestão empresarial, automação e operação."],
+  ["/catalogo", "Catálogo", "Consulte o catálogo da SkyLayer: software à medida, IoT, redes, servidores e serviços complementares."],
+  ["/dev", "DEV", "Desenvolvimento de websites, aplicações, sistemas de gestão e integrações para empresas em Moçambique."],
+  ["/iot", "IoT", "Ligue equipamentos e recolha dados com sensores, telemetria e soluções de monitorização e automação."],
+  ["/infrastructure", "INFRASTRUCTURE", "Redes, servidores, alojamento e backups para manter os sistemas da sua empresa em funcionamento."],
+  ["/sn-ia", "Sn IA", "Conheça o assistente de atendimento por WhatsApp da SkyLayer e veja como pode encaminhar pedidos para a sua equipa."],
+  ["/sobre", "Sobre", "Conheça a SkyLayer, a equipa e a forma como desenvolvemos soluções tecnológicas em Moçambique."],
+  ["/blog", "Blog", "Leia artigos da SkyLayer sobre software, automação, redes e infraestrutura de TI."],
+  ["/faq", "FAQ", "Esclareça dúvidas sobre os serviços da SkyLayer, como pedir um orçamento e o que acontece após a entrega."],
+  ["/contacto", "Contacto", "Contacte a SkyLayer em Maputo por WhatsApp, e-mail ou telefone para conversar sobre o seu projecto e pedir um orçamento."],
+  ["/diagnostico", "Diagnóstico técnico", "Saiba o que a SkyLayer pode avaliar no seu site ou infraestrutura e peça um diagnóstico técnico inicial."],
 ]
 
 const routes = [
   { path: "/", title: HOME_TITLE, desc: HOME_DESC },
-  ...STATIC_ROUTES.map(([path, label]) => ({
+  ...STATIC_ROUTES.map(([path, label, desc]) => ({
     path,
     title: `${label} — ${SITE}`,
-    desc: HOME_DESC,
+    desc,
   })),
   ...products.map((p) => ({
     path: `/servicos/${p.slug}`,
@@ -130,7 +130,11 @@ function renderShell(shell, route) {
   return html
 }
 
-function renderLegacyRedirect(route) {
+function renderLegacyRedirect(route, {
+  title = "A Skylayer mudou de endereço",
+  explanation = "A Skylayer mudou de endereço.",
+  label = "Aceder ao novo site",
+} = {}) {
   const destination = route.path === "/" ? `${ORIGIN}/` : `${ORIGIN}${route.path}`
   const safeDestination = esc(destination)
   return `<!doctype html>
@@ -141,13 +145,13 @@ function renderLegacyRedirect(route) {
     <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href="${safeDestination}" />
     <meta http-equiv="refresh" content="0;url=${safeDestination}" />
-    <title>A Skylayer mudou de endereço</title>
+    <title>${esc(title)}</title>
     <script>
       window.location.replace(${JSON.stringify(destination)} + window.location.search + window.location.hash)
     </script>
   </head>
   <body>
-    <p>A Skylayer mudou de endereço. <a href="${safeDestination}">Aceder ao novo site</a>.</p>
+    <p>${esc(explanation)} <a href="${safeDestination}">${esc(label)}</a>.</p>
   </body>
 </html>
 `
@@ -185,6 +189,15 @@ for (const legacyBase of LEGACY_BASES) {
     }
   }
 }
+
+// Preserve the short infrastructure path without adding a duplicate to the sitemap.
+const infraRoute = routes.find((route) => route.path === "/infrastructure")
+const infraRedirect = renderLegacyRedirect(infraRoute, {
+  title: "Infraestrutura — Skylayer",
+  explanation: "Aceda à página de infraestrutura.",
+  label: "Ver infraestrutura",
+})
+await writeFile(join(dist, "infra.html"), infraRedirect, "utf8")
 
 // Sitemap gerado da mesma lista de rotas.
 const today = new Date().toISOString().slice(0, 10)
