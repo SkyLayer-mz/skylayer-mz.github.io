@@ -41,7 +41,7 @@ const STATIC_ROUTES = [
   ["/sobre", "Sobre", "Conheça a SkyLayer, a equipa e a forma como desenvolvemos soluções tecnológicas em Moçambique."],
   ["/blog", "Blog", "Leia artigos da SkyLayer sobre software, automação, redes e infraestrutura de TI."],
   ["/faq", "FAQ", "Esclareça dúvidas sobre os serviços da SkyLayer, como pedir um orçamento e o que acontece após a entrega."],
-  ["/contacto", "Contacto", "Contacte a SkyLayer em Maputo por e-mail ou telefone para conversar sobre o seu projecto e pedir um orçamento."],
+  ["/contacto", "Contacto", "Contacte a SkyLayer em Maputo por WhatsApp, e-mail ou telefone para conversar sobre o seu projecto e pedir um orçamento."],
   ["/diagnostico", "Diagnóstico técnico", "Saiba o que a SkyLayer pode avaliar no seu site ou infraestrutura e peça um diagnóstico técnico inicial."],
 ]
 

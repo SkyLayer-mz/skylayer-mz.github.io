@@ -13,7 +13,7 @@ Website institucional + landing pages por serviço.
 
 ```
 src/
-├── config.js              ← CONTACTOS: editar aqui (telefone, e-mail, redes)
+├── config.js              ← CONTACTOS: editar aqui (WhatsApp, e-mail, redes)
 ├── data/services.js       ← Dados de todos os serviços e landing pages
 ├── components/            ← Header, Footer, ContactForm
 └── pages/
@@ -29,7 +29,7 @@ src/
 ## Primeira configuração (obrigatória)
 
 1. Abrir `src/config.js` e substituir:
-   - `phoneNumber` — número para chamadas (código do país + número, sem `+` e sem espaços)
+   - `whatsappNumber` — número real (código do país + número, sem `+` e sem espaços)
    - `email` — e-mail profissional
    - `social` — links reais das redes
 2. `npm run dev` para desenvolver.
@@ -52,7 +52,7 @@ Para adicionar um serviço novo: criar o objeto em `services.js` seguindo o mesm
 
 ## Formulários
 
-Os pedidos não têm backend: abrem a aplicação de e-mail com o assunto preenchido e só são enviados após confirmação do visitante.
+Os formulários não têm backend: abrem o WhatsApp com a mensagem pronta. Simples, sem custos e adequado ao público-alvo. Substituir por backend/email quando fizer sentido.
 
 ## Deploy
 

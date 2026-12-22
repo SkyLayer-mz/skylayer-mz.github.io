@@ -468,7 +468,7 @@ export const faq = [
   },
   {
     q: "Como peço um orçamento?",
-    a: "Por e-mail. Primeiro percebemos o que precisa e depois apresentamos a proposta.",
+    a: "Por WhatsApp ou e-mail. Primeiro percebemos o que precisa e depois apresentamos a proposta.",
   },
 ]
 

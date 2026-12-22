@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
-import { ArrowRight, Mail } from "lucide-react"
+import { ArrowRight, MessageCircle } from "lucide-react"
 import { usePageTitle } from "../hooks.js"
-import { emailLink } from "../config.js"
+import { whatsappLink } from "../config.js"
 import { products, complementary } from "../data/services.js"
 import { Reveal, FrontNumber } from "./ui.jsx"
 import { FrontVisual, ProductVisual, pillarIcons } from "./visuals.jsx"
@@ -80,11 +80,13 @@ export default function FrontPage({ front }) {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
-                href={emailLink("Pedido de orçamento")}
+                href={whatsappLink()}
+                target="_blank"
+                rel="noreferrer"
                 className="btn-secondary"
               >
-                <Mail className="h-4 w-4" />
-                Escrever por e-mail
+                <MessageCircle className="h-4 w-4 text-emerald-600" />
+                Falar connosco
               </a>
             </div>
           </Reveal>
@@ -296,11 +298,13 @@ export default function FrontPage({ front }) {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
-                href={emailLink("Pedido de orçamento")}
+                href={whatsappLink()}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center justify-center gap-2 border border-ivory/40 px-8 py-4 text-xs font-semibold uppercase tracking-widest text-ivory transition-colors hover:border-ivory"
               >
-                <Mail className="h-4 w-4" />
-                Escrever por e-mail
+                <MessageCircle className="h-4 w-4 text-emerald-400" />
+                Falar connosco
               </a>
             </div>
           </Reveal>

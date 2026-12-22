@@ -1,6 +1,6 @@
-import { Mail, MapPin, Phone } from "lucide-react"
+import { MessageCircle, Mail, MapPin, Phone } from "lucide-react"
 import { usePageTitle } from "../hooks.js"
-import { site, phoneLink } from "../config.js"
+import { site, whatsappLink, phoneLink } from "../config.js"
 import ContactForm from "../components/ContactForm.jsx"
 
 export default function Contact() {
@@ -23,6 +23,22 @@ export default function Contact() {
       <section className="bg-white">
         <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-5">
           <div className="space-y-4 lg:col-span-2">
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noreferrer"
+              className="card flex items-center gap-4 p-5 transition-colors hover:border-emerald-300"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                <MessageCircle className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="font-bold text-ink">WhatsApp</p>
+                <p className="text-sm text-muted">
+                  Mensagens e áudio — {site.whatsappDisplay}
+                </p>
+              </div>
+            </a>
             <a
               href={phoneLink()}
               className="card flex items-center gap-4 p-5 transition-colors hover:border-line"
@@ -63,7 +79,7 @@ export default function Contact() {
           <div className="card p-7 lg:col-span-3">
             <h2 className="text-xl font-bold text-ink">Solicitar orçamento</h2>
             <p className="mt-2 text-sm text-muted">
-              Envie o pedido por e-mail. Se já tiver um site ou sistema, pode incluir o respectivo link na mensagem.
+              Escolha WhatsApp ou e-mail. Se já tiver um site ou sistema, pode enviar o respectivo link na conversa.
             </p>
             <div className="mt-6">
               <ContactForm />

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
-import { Mail, MapPin, Phone } from "lucide-react"
-import { site, phoneLink } from "../config.js"
+import { MessageCircle, Mail, MapPin, Phone } from "lucide-react"
+import { site, whatsappLink, phoneLink } from "../config.js"
 import { Logo } from "./ui.jsx"
 
 const frontLinks = [
@@ -76,6 +76,20 @@ export default function Footer() {
             Contactos
           </h3>
           <ul className="mt-5 space-y-3 text-sm">
+            <li>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 text-muted transition-colors hover:text-charcoal"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0 text-emerald-600" />
+                <span>
+                  WhatsApp
+                  <span className="block text-xs text-muted">{site.whatsappDisplay}</span>
+                </span>
+              </a>
+            </li>
             <li>
               <a
                 href={`mailto:${site.email}`}
