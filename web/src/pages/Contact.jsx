@@ -1,7 +1,7 @@
 import { MessageCircle, Mail, MapPin, Phone } from "lucide-react"
 import { usePageTitle } from "../hooks.js"
 import { site, whatsappLink, phoneLink } from "../config.js"
-import ContactForm from "../components/ContactForm.jsx"
+import GuidedRequest from "../components/GuidedRequest.jsx"
 
 export default function Contact() {
   usePageTitle("Contacto")
@@ -76,13 +76,13 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="card p-7 lg:col-span-3">
-            <h2 className="text-xl font-bold text-ink">Solicitar orçamento</h2>
+          <div className="card p-5 sm:p-7 lg:col-span-3">
+            <h2 className="text-xl font-bold text-ink">Pedir orçamento ou demonstração</h2>
             <p className="mt-2 text-sm text-muted">
-              Escolha WhatsApp ou e-mail. Se já tiver um site ou sistema, pode enviar o respectivo link na conversa.
+              Escolha o tipo de pedido e, se quiser, indique a área e o prazo. Depois prepare a mensagem pelo canal que preferir.
             </p>
             <div className="mt-6">
-              <ContactForm />
+              <GuidedRequest />
             </div>
           </div>
         </div>
