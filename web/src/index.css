@@ -138,23 +138,14 @@ body {
 .border-infra { border-color: var(--color-infra-500); }
 
 /* ── Reveal Animation ────────────────────────────── */
-.reveal {
-  opacity: 0;
-}
-
+/* Pre-rendered content remains visible while hydration loads or JS is off. */
 .reveal.is-visible {
   animation: rise 0.65s ease both;
 }
 
 @keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { transform: translateY(18px); }
+  to { transform: none; }
 }
 
 /* ── Hero Layer Animations ───────────────────────── */
@@ -189,10 +180,6 @@ body {
 }
 
 /* ── Process Animation ───────────────────────────── */
-.reveal .process-item {
-  opacity: 0;
-}
-
 .reveal.is-visible .process-item {
   animation: rise 0.5s ease both;
 }

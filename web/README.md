@@ -61,4 +61,6 @@ npm run build
 # publicar a pasta dist/ em qualquer hospedagem estática
 ```
 
-Nota: com BrowserRouter, configurar o redirecionamento de rotas para `index.html` (SPA fallback) na hospedagem.
+O build gera o conteúdo React, os metadados e o URL canónico de cada rota listada no sitemap. O navegador reutiliza esse HTML e activa os controlos interactivos quando o JavaScript termina de carregar. O GitHub Pages continua a servir as rotas canónicas sem a extensão `.html`, os atalhos antigos encaminham para os destinos actuais e o `404.html` não é indexável.
+
+Depois de compilar, execute `npm run test:prerender` para validar o conteúdo, os URLs e os redireccionamentos gerados. A presença de HTML estático não confirma indexação no Google; verifique as páginas no Search Console após publicar.
