@@ -296,12 +296,12 @@ export default function Home() {
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <SectionHeading
-                eyebrow="Produtos em destaque"
-                title="Soluções prontas para começar."
-                text="Produtos desenvolvidos pela Skylayer, com página própria. O Sn IA é o mais recente — para atendimento por WhatsApp."
+                eyebrow="Ofertas em destaque"
+                title="Soluções para diferentes necessidades"
+                text="Conheça o Sn IA para atendimento por WhatsApp e os serviços de presença digital e gestão empresarial, configurados conforme as necessidades da sua empresa."
               />
               <div className="hidden md:block">
-                <ArrowLink to="/servicos">Ver todos os produtos</ArrowLink>
+                <ArrowLink to="/servicos">Ver todas as soluções</ArrowLink>
               </div>
             </div>
           </Reveal>

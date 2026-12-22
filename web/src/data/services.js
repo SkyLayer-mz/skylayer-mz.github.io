@@ -499,7 +499,7 @@ export const LAYERS = [
           "Publicação",
         ],
         idealPara: "Empresas · Profissionais · Organizações",
-        tier: "produto",
+        tier: "custom",
         productSlug: "presence",
       },
       {

@@ -20,9 +20,8 @@ const LAYER_META = {
 }
 
 const TIER_LABEL = {
-  produto: "Preço público",
   config: "Depende do escopo",
-  custom: "Orçamento",
+  custom: "Sob orçamento",
 }
 
 function ExpandRow({ layerId, service, index, open, onToggle, filter }) {
