@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { ArrowRight, MessageCircle, Bot, BookOpen, SlidersHorizontal, Users, Repeat, Workflow } from "lucide-react"
 import { usePageTitle } from "../hooks.js"
-import { whatsappLink } from "../config.js"
+import { emailLink } from "../config.js"
 import { Reveal, SectionHeading, TechLabel } from "../components/ui.jsx"
 
 /* ═══════════════════════════════════════════════════
@@ -96,9 +96,7 @@ export default function SnAia() {
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a
-                href={whatsappLink("Olá Skylayer! Gostaria de conhecer o Sn IA e pedir uma demonstração.")}
-                target="_blank"
-                rel="noreferrer"
+                href={emailLink("Demonstração do Sn IA")}
                 className="btn-glow inline-flex items-center justify-center gap-2 rounded-lg px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-white"
               >
                 Pedir demonstração
@@ -249,9 +247,7 @@ export default function SnAia() {
             </p>
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
               <a
-                href={whatsappLink("Olá Skylayer! Gostaria de uma demonstração do Sn IA.")}
-                target="_blank"
-                rel="noreferrer"
+                href={emailLink("Demonstração do Sn IA")}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-8 py-4 text-xs font-semibold uppercase tracking-widest text-charcoal transition-transform hover:-translate-y-0.5"
               >
                 Pedir demonstração

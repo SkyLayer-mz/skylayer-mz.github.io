@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom"
-import { ArrowRight, CheckCircle2, MessageCircle, XCircle, SearchCheck } from "lucide-react"
+import { ArrowRight, CheckCircle2, Mail, XCircle, SearchCheck } from "lucide-react"
 import { usePageTitle } from "../hooks.js"
-import { whatsappLink } from "../config.js"
+import { emailLink } from "../config.js"
 import { getProduct } from "../data/services.js"
 import ContactForm from "../components/ContactForm.jsx"
 import Faq from "../components/Faq.jsx"
@@ -27,12 +27,10 @@ export default function ServiceLanding() {
           <p className="mt-4 max-w-2xl text-[15px] text-muted">{product.audience}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
-              href={whatsappLink(`Olá Skylayer! Tenho interesse na solução ${product.name}.`)}
-              target="_blank"
-              rel="noreferrer"
+              href={emailLink(`Orçamento: ${product.name}`)}
               className="btn-primary"
             >
-              <MessageCircle className="h-4 w-4 text-emerald-400" />
+              <Mail className="h-4 w-4" />
               Falar sobre esta solução
             </a>
             <Link to="/diagnostico" className="btn-secondary">
@@ -85,13 +83,11 @@ export default function ServiceLanding() {
               </div>
 
               <a
-                href={whatsappLink(`Olá Skylayer! Quero saber mais sobre ${product.name}.`)}
-                target="_blank"
-                rel="noreferrer"
+                href={emailLink(`Orçamento: ${product.name}`)}
                 className="btn-primary mt-8 w-full"
               >
-                <MessageCircle className="h-4 w-4 text-emerald-400" />
-                Pedir proposta pelo WhatsApp
+                <Mail className="h-4 w-4" />
+                Pedir proposta por e-mail
               </a>
             </div>
           </div>
@@ -118,7 +114,7 @@ export default function ServiceLanding() {
               Fale connosco sobre {product.title.toLowerCase()}
             </h2>
             <p className="mt-4 text-muted">
-              Descreva o que precisa por WhatsApp ou e-mail para avaliarmos o âmbito do projecto.
+              Descreva o que precisa por e-mail para avaliarmos o âmbito do projecto.
             </p>
             <div className="mt-6">
               <Link

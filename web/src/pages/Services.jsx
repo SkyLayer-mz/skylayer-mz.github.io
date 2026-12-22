@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom"
 import { ArrowRight } from "lucide-react"
 import { usePageTitle } from "../hooks.js"
-import { whatsappLink } from "../config.js"
 import { getProduct, complementary } from "../data/services.js"
 import { SectionHeading } from "../components/ui.jsx"
 import { ProductCard, ComplementaryCard } from "../components/cards.jsx"
@@ -143,18 +142,6 @@ export default function Services() {
               Diagnóstico técnico inicial
             </Link>
           </div>
-          <p className="mt-6 text-sm text-dev-200">
-            Ou fale connosco diretamente no{" "}
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noreferrer"
-              className="font-semibold text-white underline underline-offset-4"
-            >
-              WhatsApp
-            </a>
-            .
-          </p>
         </div>
       </section>
     </>

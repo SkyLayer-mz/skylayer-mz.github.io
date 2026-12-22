@@ -4,8 +4,6 @@ export const site = {
   description:
     "Soluções digitais estáveis, seguras, acessíveis e inclusivas para empresas e profissionais em Moçambique. Sites profissionais, sistemas de gestão, automação e infraestrutura.",
   email: "skylayer.mz@gmail.com",
-  whatsappNumber: "258834304122",
-  whatsappDisplay: "+258 83 430 4122",
   phoneNumber: "258844556905",
   phoneDisplay: "+258 84 455 6905",
   location: "Maputo, Moçambique",
@@ -16,7 +14,7 @@ export const site = {
   },
 }
 
-export const whatsappLink = (message = "Olá Skylayer! Gostaria de saber mais sobre os vossos serviços.") =>
-  `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`
+export const emailLink = (subject) =>
+  `mailto:${site.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`
 
 export const phoneLink = () => `tel:+${site.phoneNumber}`

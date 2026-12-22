@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
-import { ArrowRight, MessageCircle } from "lucide-react"
+import { ArrowRight, Mail } from "lucide-react"
 import { usePageTitle } from "../hooks.js"
-import { whatsappLink } from "../config.js"
+import { emailLink } from "../config.js"
 import { process, pillars } from "../data/services.js"
 import { Reveal, SectionHeading, TechLabel, ArrowLink } from "../components/ui.jsx"
 import { EcosystemHero, ProductVisual, pillarIcons } from "../components/visuals.jsx"
@@ -375,13 +375,11 @@ export default function Home() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
-                href={whatsappLink()}
-                target="_blank"
-                rel="noreferrer"
+                href={emailLink("Pedido de orçamento")}
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 px-8 py-4 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:border-white/60"
               >
-                <MessageCircle className="h-4 w-4" />
-                Falar connosco
+                <Mail className="h-4 w-4" />
+                Escrever por e-mail
               </a>
             </div>
           </Reveal>

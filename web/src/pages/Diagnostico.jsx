@@ -24,7 +24,7 @@ const checks = [
 const steps = [
   "Envia o pedido com o que tem hoje (site, sistema, rede ou infraestrutura)",
   "Combinamos o âmbito e o prazo antes de iniciar a análise",
-  "Recebe o relatório por WhatsApp ou e-mail",
+  "Recebe o relatório por e-mail",
   "Só continua se quiser — a decisão é sua",
 ]
 
