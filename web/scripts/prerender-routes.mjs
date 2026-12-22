@@ -1,5 +1,5 @@
 /**
- * Pré-gera uma shell estática por rota + o sitemap.
+ * Pré-renderiza o conteúdo React das rotas canónicas e gera o sitemap.
  *
  * Porquê: um SPA no GitHub Pages só tem index.html e 404.html. Sem rewrites,
  * um deep link (ex.: /servicos) devolve HTTP 404 — o browser mostra a página
@@ -16,6 +16,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
+import { createServer } from "vite"
 import { posts } from "../src/data/posts.js"
 import { products } from "../src/data/services.js"
 
@@ -34,6 +35,7 @@ const HOME_DESC =
 const STATIC_ROUTES = [
   ["/servicos", "Serviços", "Conheça as soluções da SkyLayer para presença digital, gestão empresarial, automação e operação."],
   ["/catalogo", "Catálogo", "Consulte o catálogo da SkyLayer: software à medida, IoT, redes, servidores e serviços complementares."],
+  ["/projetos", "Projectos e demonstrações", "Explore um projecto interno publicado pela SkyLayer e demonstrações com dados simulados para logística e gestão de instrumentos."],
   ["/dev", "DEV", "Desenvolvimento de websites, aplicações, sistemas de gestão e integrações para empresas em Moçambique."],
   ["/iot", "IoT", "Ligue equipamentos e recolha dados com sensores, telemetria e soluções de monitorização e automação."],
   ["/infrastructure", "INFRASTRUCTURE", "Redes, servidores, alojamento e backups para manter os sistemas da sua empresa em funcionamento."],
@@ -83,10 +85,10 @@ function replaceOrFail(html, re, replacement, what, routePath) {
         `A shell mudou? Ajustar scripts/prerender-routes.mjs.`
     )
   }
-  return html.replace(re, replacement)
+  return html.replace(re, () => replacement)
 }
 
-function renderShell(shell, route) {
+function renderPage(shell, route, content) {
   const url = route.path === "/" ? `${ORIGIN}/` : `${ORIGIN}${route.path}`
   let html = shell
 
@@ -127,7 +129,13 @@ function renderShell(shell, route) {
     route.path
   )
 
-  return html
+  return replaceOrFail(
+    html,
+    /<div id="root"><\/div>/,
+    `<div id="root" data-prerender-path="${esc(route.path)}">${content}</div>`,
+    "React root",
+    route.path
+  )
 }
 
 function renderLegacyRedirect(route, {
@@ -159,15 +167,29 @@ function renderLegacyRedirect(route, {
 
 const shell = await readFile(join(dist, "index.html"), "utf8")
 
-// A home é o próprio dist/index.html.
+// O próprio App fornece o conteúdo inicial: nenhuma cópia editorial para robôs.
+const vite = await createServer({
+  root,
+  appType: "custom",
+  server: { middlewareMode: true, hmr: false, watch: null },
+})
 let written = 0
-for (const route of routes) {
-  if (route.path === "/") continue
-  const html = renderShell(shell, route)
-  const file = join(dist, `${route.path.replace(/^\//, "")}.html`)
-  await mkdir(dirname(file), { recursive: true })
-  await writeFile(file, html, "utf8")
-  written += 1
+try {
+  const { renderRoute } = await vite.ssrLoadModule("/src/entry-prerender.jsx")
+  for (const route of routes) {
+    const content = renderRoute(route.path)
+    const headings = content.match(/<h1(?:\s|>)/g) ?? []
+    if (headings.length !== 1 || !content.includes("<main") || content.includes("Página não encontrada")) {
+      throw new Error(`prerender: ${route.path} deve conter conteúdo principal e um único h1.`)
+    }
+
+    const file = join(dist, route.path === "/" ? "index.html" : `${route.path.slice(1)}.html`)
+    await mkdir(dirname(file), { recursive: true })
+    await writeFile(file, renderPage(shell, route, content), "utf8")
+    written += 1
+  }
+} finally {
+  await vite.close()
 }
 
 let legacyRedirects = 0
@@ -200,14 +222,12 @@ const infraRedirect = renderLegacyRedirect(infraRoute, {
 await writeFile(join(dist, "infra.html"), infraRedirect, "utf8")
 
 // Sitemap gerado da mesma lista de rotas.
-const today = new Date().toISOString().slice(0, 10)
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...routes.map((r) => {
     const loc = r.path === "/" ? `${ORIGIN}/` : `${ORIGIN}${r.path}`
-    const priority = r.path === "/" ? "1.0" : "0.7"
-    return `<url><loc>${loc}</loc><lastmod>${today}</lastmod><priority>${priority}</priority></url>`
+    return `<url><loc>${esc(loc)}</loc></url>`
   }),
   "</urlset>",
   "",
@@ -215,6 +235,6 @@ const sitemap = [
 await writeFile(join(dist, "sitemap.xml"), sitemap, "utf8")
 
 console.log(
-  `prerender: ${written} shells de rota + ${legacyRedirects} aliases antigos + sitemap com ${routes.length} URLs ` +
+  `prerender: ${written} páginas com conteúdo + ${legacyRedirects} aliases antigos + sitemap com ${routes.length} URLs ` +
     `(1 home, ${STATIC_ROUTES.length} estáticas, ${products.length} produtos, ${posts.length} posts)`
 )
