@@ -50,7 +50,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-line-soft bg-ivory/95 backdrop-blur">
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link to="/" aria-label="Skylayer — início" onClick={() => setOpen(false)}>
-          <Logo className="h-16" />
+          <Logo className="h-14 sm:h-16" />
         </Link>
 
         {/* Desktop nav */}

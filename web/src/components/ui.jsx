@@ -10,15 +10,14 @@ export function Reveal({ children, delay = 0, className = "" }) {
   )
 }
 
-export function Logo({ dark = false, className = "h-10" }) {
-  const src = dark ? "/logo-white.png" : "/logo-blue.png"
+export function Logo({ className = "h-20" }) {
   return (
     <img
-      src={src}
-      alt="Skylayer"
-      className={`${className} w-auto`}
-      width="40"
-      height="40"
+      src="/logo-skylayer.png"
+      alt="SkyLayer"
+      className={`${className} w-auto rounded-md object-contain`}
+      width="384"
+      height="384"
       loading="eager"
     />
   )
