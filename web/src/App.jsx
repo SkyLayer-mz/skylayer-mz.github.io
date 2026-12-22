@@ -15,6 +15,7 @@ import Blog from "./pages/Blog.jsx"
 import BlogPost from "./pages/BlogPost.jsx"
 import FaqPage from "./pages/Faq.jsx"
 import Contact from "./pages/Contact.jsx"
+import Projectos from "./pages/Projectos.jsx"
 import Diagnostico from "./pages/Diagnostico.jsx"
 import NotFound from "./pages/NotFound.jsx"
 
@@ -39,7 +40,7 @@ export default function App() {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/contacto" element={<Contact />} />
-          <Route path="/projetos" element={<Navigate to="/dev" replace />} />
+          <Route path="/projetos" element={<Projectos />} />
           <Route path="/diagnostico" element={<Diagnostico />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
