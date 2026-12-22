@@ -188,6 +188,9 @@ export default function Home() {
                 Ver catálogo
               </Link>
             </div>
+            <Link to="/projetos" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">
+              Ver projectos e demonstrações <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
             <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.25em] text-white/55">
               Proposta sem compromisso
             </p>

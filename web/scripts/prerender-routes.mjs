@@ -34,6 +34,7 @@ const HOME_DESC =
 const STATIC_ROUTES = [
   ["/servicos", "Serviços", "Conheça as soluções da SkyLayer para presença digital, gestão empresarial, automação e operação."],
   ["/catalogo", "Catálogo", "Consulte o catálogo da SkyLayer: software à medida, IoT, redes, servidores e serviços complementares."],
+  ["/projetos", "Projectos e demonstrações", "Explore um projecto interno publicado pela SkyLayer e demonstrações com dados simulados para logística e gestão de instrumentos."],
   ["/dev", "DEV", "Desenvolvimento de websites, aplicações, sistemas de gestão e integrações para empresas em Moçambique."],
   ["/iot", "IoT", "Ligue equipamentos e recolha dados com sensores, telemetria e soluções de monitorização e automação."],
   ["/infrastructure", "INFRASTRUCTURE", "Redes, servidores, alojamento e backups para manter os sistemas da sua empresa em funcionamento."],
