@@ -121,7 +121,7 @@ export default function Footer() {
 
       <div className="border-t border-line-soft">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-muted sm:flex-row sm:px-6">
-          <p>© {new Date().getFullYear()} Skylayer. Todos os direitos reservados.</p>
+          <p>© <span suppressHydrationWarning>{new Date().getFullYear()}</span> Skylayer. Todos os direitos reservados.</p>
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-silver">
             BUILD · CONNECT · EVOLVE
           </p>

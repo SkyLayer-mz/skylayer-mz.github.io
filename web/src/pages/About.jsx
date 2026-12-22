@@ -10,14 +10,13 @@ export default function About() {
     <>
       <section className="border-b border-line-soft bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-          <p className="eyebrow">Sobre a Skylayer</p>
+          <p className="eyebrow">Sobre a SkyLayer Digital Solutions</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
-            Tecnologia não deve ser um privilégio.
+            Software, automação e infraestrutura para empresas
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-            A Skylayer nasceu em 2026 com uma convicção: qualquer empresa — pequena ou média — deve
-            poder beneficiar da evolução tecnológica de forma estável, segura, acessível e
-            inclusiva.
+            A SkyLayer ajuda empresas em Moçambique a organizar processos com software, acompanhar
+            operações com automação e preparar a infraestrutura de TI de que precisam.
           </p>
         </div>
       </section>
@@ -27,14 +26,13 @@ export default function About() {
           <div>
             <h2 className="text-2xl font-bold tracking-tight text-ink">Porque existimos</h2>
             <p className="mt-5 leading-relaxed text-muted">
-              A maioria das pequenas empresas enfrenta o mesmo dilema: sabe que precisa de estar
-              mais digital, mas não sabe por onde começar, quanto vai custar ou em quem confiar.
-              Resultado — adiam a decisão e perdem oportunidades todos os dias.
+              Nem todas as empresas precisam de substituir o que já funciona. O ponto de partida
+              pode ser uma tarefa repetitiva, informação dispersa ou uma rede que já não acompanha
+              a operação.
             </p>
             <p className="mt-4 leading-relaxed text-muted">
-              A Skylayer existe para resolver esse problema com um método simples: diagnosticar com
-              atenção, propor com transparência e entregar com responsabilidade. Nada de tecnologia
-              pela moda — apenas o que resolve o seu problema e cabe no seu orçamento.
+              Começamos pelo problema e pelas prioridades da empresa. A partir daí discutimos o que
+              pode ser melhorado e o que convém manter.
             </p>
           </div>
           <div>
@@ -58,8 +56,7 @@ export default function About() {
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
           <h2 className="text-3xl font-bold tracking-tight text-ink">Como trabalhamos</h2>
           <p className="mt-4 max-w-2xl text-muted">
-            Um processo profissional em seis passos — o mesmo rigor em cada projeto, do primeiro ao
-            mais complexo.
+            Do primeiro diagnóstico à entrega e ao apoio posterior, quando incluído na proposta.
           </p>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
             {process.map(([title, text], i) => (
@@ -78,12 +75,34 @@ export default function About() {
       <section className="bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-24">
           <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight text-ink">
-            Compromisso técnico
+            O que definir antes de começar
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            Cada entrega passa por testes, documentação e revisão. Acreditamos que tecnologia boa é
-            aquela que continua a funcionar daqui a anos — e é isso que projetamos.
+            Antes de aprovar uma proposta, confirme estes três pontos com a nossa equipa.
           </p>
+          <dl className="mt-8 grid gap-5 text-left md:grid-cols-3">
+            <div className="card p-5">
+              <dt className="font-bold text-ink">Âmbito e orçamento</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-muted">
+                Que problema se pretende resolver, o que está incluído e quais os custos ou
+                serviços de terceiros a considerar.
+              </dd>
+            </div>
+            <div className="card p-5">
+              <dt className="font-bold text-ink">Entregas e validação</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-muted">
+                O que vai receber, em que etapas e como vamos verificar se a solução cumpre os
+                requisitos acordados.
+              </dd>
+            </div>
+            <div className="card p-5">
+              <dt className="font-bold text-ink">Acessos e suporte</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-muted">
+                Quem fica com os acessos, que documentação será entregue e se o suporte ou a
+                manutenção estão incluídos.
+              </dd>
+            </div>
+          </dl>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link to="/servicos" className="btn-primary">
               Conhecer as soluções
