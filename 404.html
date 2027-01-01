@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#0b0b12" />
+    <title>Página não encontrada — Skylayer</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #0b0b12; color: #f5f3ef; }
+      * { box-sizing: border-box; }
+      body { min-height: 100vh; display: grid; place-items: center; margin: 0; padding: 24px; }
+      main { width: min(100%, 520px); text-align: center; }
+      p { color: #a6a6b0; line-height: 1.7; }
+      a { display: inline-flex; gap: 12px; align-items: center; margin-top: 12px; padding: 13px 18px; color: white; background: #2563eb; text-decoration: none; }
+      a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+    </style>
+    <script>
+      const path = window.location.pathname
+      const oldPaths = ["/skylayer-web", "/skylayer-web-v2"]
+      const oldBase = oldPaths.find((base) => path === base || path.startsWith(`${base}/`))
+
+      if (oldBase) {
+        const remainingPath = path.slice(oldBase.length) || "/"
+        window.location.replace(
+          `https://skylayer-mz.github.io${remainingPath}${window.location.search}${window.location.hash}`,
+        )
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <p>404 · Página não encontrada</p>
+      <h1>Este endereço não existe.</h1>
+      <p>A página pode ter mudado. Visite o site actual da Skylayer.</p>
+      <a href="https://skylayer-mz.github.io/">Ir para skylayer-mz.github.io <span aria-hidden="true">↗</span></a>
+    </main>
+  </body>
+</html>
